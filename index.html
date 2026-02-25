@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<h2>Daily Tasks</h2>
+
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="sendTask()">Add</button>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+function sendTask() {
+ let value = document.getElementById("task").value;
+ tg.sendData(value);
+}
+</script>
+
+</body>
+</html>
